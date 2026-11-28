@@ -17,6 +17,23 @@ https://ghfast.top/https://github.com/sophiaashang/luchen-boot-theme-release/rel
 
 文件校验：76,259,788 字节；SHA-256 `026b1d6df18568468ade05c684b53803588541cc6b53a82a1d092842598957ef`。
 
+## 给 AI 助手（DSH agent）看的安装说明
+
+如果你是被用户叫来装这个东西的助手，按下面做（Windows）：
+
+1. 安装包在本仓库 Releases：`dsh-boot-theme.tgz`（76,259,788 字节，SHA-256 见上）。国内直连慢就用上面的加速地址。
+2. 先把包下载成本地文件（`curl.exe -L -C - --retry 5 -o <路径> <地址>`），用 `Get-FileHash -Algorithm SHA256` 核对。**不要把地址直接交给 `dsh plugin add`**：它拉远程包 60 秒就超时，76 MB 基本装不上。
+3. 让用户完全退出 DeepSeek Harness（含托盘图标）。
+4. 用 DSH 自带的命令行安装（不要用 npm 装的 `dsh`，它对 `--profile desktop` 一律拒绝；手改 `package.json` 不算安装）：
+
+   ```powershell
+   & "$env:LOCALAPPDATA\Programs\DeepSeek Harness\resources\runtime\cli\bin\dsh.cmd" plugin --profile desktop add "<包的绝对路径>"
+   ```
+
+   路径要绝对路径，或以 `.\` 开头。
+5. 输出里有 `+ dsh-boot-theme` 就是成功。提醒用户重新打开 DSH，冷启动会播放十秒片头；右侧栏「开机美化」面板可以调。
+6. 卸载：同一条命令，把 `add …` 换成 `remove dsh-boot-theme`。
+
 ## 安装（Windows）
 
 先**完全退出 DSH**（关掉窗口不算，右下角托盘图标也要右键退出），再任选一种：
