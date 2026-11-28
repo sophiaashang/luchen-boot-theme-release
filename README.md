@@ -9,19 +9,35 @@
 右侧 **Releases** → 最新版本 → 下载 `dsh-boot-theme.tgz`（约 76 MB，内含八张 1080p 片头）。
 同页附《安装说明》Word 文档，功能、安装、面板调节、常见问题都写在里面。
 
+国内直连 GitHub 慢的，可以用加速地址把文件下到电脑上（第三方代理，下完请核对下面的 SHA-256）：
+
+```
+https://ghfast.top/https://github.com/sophiaashang/luchen-boot-theme-release/releases/latest/download/dsh-boot-theme.tgz
+```
+
+文件校验：76,259,788 字节；SHA-256 `026b1d6df18568468ade05c684b53803588541cc6b53a82a1d092842598957ef`。
+
 ## 安装（Windows）
 
-1. **完全退出 DSH**：关掉窗口不算，右下角托盘图标也要右键退出。
-2. 打开 PowerShell，粘贴这一行，回车，等它跑完：
+先**完全退出 DSH**（关掉窗口不算，右下角托盘图标也要右键退出），再任选一种：
 
+1. **应用内安装（不用命令行）**：打开 DSH → 左侧栏「插件」→「添加插件」→ 填 `dsh-boot-theme.tgz` 在本机的完整路径（例如 `C:\Users\你的用户名\Downloads\dsh-boot-theme.tgz`）→ 安装。
+2. **命令行（PowerShell，一行）**，把路径换成你自己的：
+
+   ```powershell
+   & "$env:LOCALAPPDATA\Programs\DeepSeek Harness\resources\runtime\cli\bin\dsh.cmd" plugin --profile desktop add "C:\Users\你的用户名\Downloads\dsh-boot-theme.tgz"
    ```
-   dsh plugin --profile desktop add https://github.com/sophiaashang/luchen-boot-theme-release/releases/latest/download/dsh-boot-theme.tgz
-   ```
 
-   提示「dsh 不是内部或外部命令」= 还没装 DSH 命令行，先执行 `npm install -g @deepseek-ai/dsh`，再回来。
-3. 重新打开 DSH，第一次冷启动就能看到。
+3. **让 DSH 自己装**：把安装包发进 DSH 的对话框，说「帮我装这个插件，按第 2 种方法」。
 
-不想用命令行的，看《安装说明》里的「方法二 · 手动放置」。装过原版 `dsh-boot-theme` 的，先卸掉再装这个（两个改的是同一个位置）：`dsh plugin --profile desktop remove dsh-boot-theme`。
+装完重新打开 DSH，第一次冷启动就能看到。
+
+注意：
+
+- 必须用 DSH 自带的 `dsh.cmd`（上面那串路径）。用 `npm install -g @deepseek-ai/dsh` 装的 `dsh` 会被拒绝：`profile "desktop" is managed exclusively by the Electron application`。
+- 手改 `package.json` 不会真的装进去，别走这条路。
+- 安装包有 76 MB：在「添加插件」里直接填下载地址，一分钟内下不完会超时；网速一般的，先把文件下到本地再填路径。
+- 装过原版 `dsh-boot-theme` 的先卸掉：「插件」页卸载，或把上面的 `add` 换成 `remove dsh-boot-theme`。
 
 ## 功能
 
