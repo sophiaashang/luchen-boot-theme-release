@@ -15,13 +15,15 @@
 https://ghfast.top/https://github.com/sophiaashang/luchen-boot-theme-release/releases/latest/download/dsh-boot-theme.tgz
 ```
 
-文件校验：76,259,788 字节；SHA-256 `026b1d6df18568468ade05c684b53803588541cc6b53a82a1d092842598957ef`。
+文件校验：76,260,999 字节；SHA-256 `2eb588eb55616eaaca572f8757f5789c77279c8c1c277fa6e6484e33115df72f`。
+
+当前版本 **v1.1.1**（2026-11-30）：播放期间整个屏幕全屏（不只是 DSH 窗口），播完 / 跳过后自动退回窗口。v1.1.0 只铺满 DSH 窗口，装过的话重新下载、按下面方法再装一次即可（不用先卸）。
 
 ## 给 AI 助手（DSH agent）看的安装说明
 
 如果你是被用户叫来装这个东西的助手，按下面做（Windows）：
 
-1. 安装包在本仓库 Releases：`dsh-boot-theme.tgz`（76,259,788 字节，SHA-256 见上）。国内直连慢就用上面的加速地址。
+1. 安装包在本仓库 Releases：`dsh-boot-theme.tgz`（76,260,999 字节，SHA-256 见上）。国内直连慢就用上面的加速地址。
 2. 先把包下载成本地文件（`curl.exe -L -C - --retry 5 -o <路径> <地址>`），用 `Get-FileHash -Algorithm SHA256` 核对。**不要把地址直接交给 `dsh plugin add`**：它拉远程包 60 秒就超时，76 MB 基本装不上。
 3. 让用户完全退出 DeepSeek Harness（含托盘图标）。
 4. 用 DSH 自带的命令行安装（不要用 npm 装的 `dsh`，它对 `--profile desktop` 一律拒绝；手改 `package.json` 不算安装）：
@@ -59,6 +61,7 @@ https://ghfast.top/https://github.com/sophiaashang/luchen-boot-theme-release/rel
 ## 功能
 
 - 自带八张牌池（10 秒 / 张，1080p，带音轨）：末路罗曼、绯红深渊、迷离劫、孽海痴执、深海回音、行至错拍、心为形役、引罡。
+- 播放期间整个屏幕全屏（不只是 DSH 窗口），播完、Esc 或双击跳过后自动退回原来的窗口大小。
 - 每次冷启动换一张，不连着重复；也可以在面板里固定成某一张。
 - 允许跳过：Esc、双击画面、连按两次空格；跳过时声音淡出。
 - 右侧栏「开机美化」面板可调：开关、播放模式、时长、换成自己的视频或自己的牌池文件夹（单条 ≤20 秒、≤30MB）、声音、跳过。
@@ -67,5 +70,5 @@ https://ghfast.top/https://github.com/sophiaashang/luchen-boot-theme-release/rel
 ## 关于
 
 - 陆沉与《光与夜之恋》版权归腾讯所有，卡面素材来自游戏，版权归原方。
-- 插件基于 [hkhlpj/dsh-boot-theme](https://github.com/hkhlpj/dsh-boot-theme)（MIT）修改：新增牌池目录、包内自带八张牌池、时长上限提高到 20 秒、默认按视频全长播放。感谢原作者。
+- 插件基于 [hkhlpj/dsh-boot-theme](https://github.com/hkhlpj/dsh-boot-theme)（MIT）修改：新增牌池目录、包内自带八张牌池、时长上限提高到 20 秒、默认按视频全长播放、播放期间真·全屏。感谢原作者。
 - 有问题请开 Issue。
